@@ -44,3 +44,6 @@ forecasting/runs/**/toolbox_figures/*.fig
 
 # Manuscript drafts (kept in Dropbox, not in git)
 /manuscript
+
+# slide decks kept beside the project
+/*.pptx

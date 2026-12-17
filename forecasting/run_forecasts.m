@@ -7,7 +7,7 @@
 % ensemble of GLM, GRM and RICH for each analysis x state (runs/.../ENS/).
 %
 % The toolbox is used unmodified: its forecasting code (plus the project's
-% toolbox_extras/: GRM, RICH, linear-pool ensemble) is copied to work/qdf/
+% toolbox_extras/: GRM, RICH) is copied to work/qdf/
 % (git-ignored) because it always reads input/ and writes output/ next to
 % itself. The copy is refreshed at the start of every session.
 %
@@ -51,12 +51,14 @@ rmpath(QDF_CODE);                       % never use the submodule copy directly
 if isfolder(WORK), rmpath(WORK); rmdir(WORK, 's'); end
 mkdir(WORK); mkdir(fullfile(WORK, 'input')); mkdir(fullfile(WORK, 'output'));
 copyfile(fullfile(QDF_CODE, '*.m'), WORK);
-copyfile(fullfile(PROJ, 'toolbox_extras', '*.m'), WORK);   % GRM, RICH, linear-pool ensemble (not in upstream)
+for f = ["GRM.m", "RICH.m"]   % Richards-type models (not in upstream); the ensemble function is upstream since v2.1.0
+    copyfile(fullfile(PROJ, 'toolbox_extras', f), WORK);
+end
 addpath(WORK, '-begin');
 
-[~, sha] = system(sprintf('git -C "%s" rev-parse --short HEAD', QDF_ROOT));
+[~, sha] = system(sprintf('git -C "%s" describe --tags --always', QDF_ROOT));   % release tag, e.g. v2.2.0
 sha = strtrim(sha);
-fprintf('QuantDiffForecast commit: %s\n', sha);
+fprintf('QuantDiffForecast version: %s\n', sha);
 
 % ── Manifest ──────────────────────────────────────────────────────────────
 M = readtable(fullfile(PROJ, 'manifest.csv'), 'TextType', 'string', ...

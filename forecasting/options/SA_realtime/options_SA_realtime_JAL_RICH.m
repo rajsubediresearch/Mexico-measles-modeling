@@ -25,6 +25,7 @@ params.UB      = [20 10 72530];
 params.initial = [0.5 1 8703.6];
 params.fixed   = [0 0 0];
 params.fixI0   = 1;   % C(0) fixed to the first observation
+params.logscale = true;   % search on the log10 scale (toolbox default since v2.2.0; set explicitly)
 params.composite      = [];
 params.composite_name = '';
 params.extra0         = [];
