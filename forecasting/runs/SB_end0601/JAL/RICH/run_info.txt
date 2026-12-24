@@ -7,7 +7,7 @@ options: options_SB_end0601_JAL_RICH
 windowsize: 39
 horizon: 9
 seed: 3023
-elapsed_min: 1.7
-finished: 16-Dec-2026 19:24:30
-toolbox_commit: v2.2.0
+elapsed_min: 1.6
+finished: 23-Dec-2026 18:17:25
+toolbox_commit: v2.3.1
 matlab: 26.2.0.3386108 (R2026b)

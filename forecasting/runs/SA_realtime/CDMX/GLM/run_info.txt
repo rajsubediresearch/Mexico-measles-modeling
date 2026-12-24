@@ -8,6 +8,6 @@ windowsize: 29
 horizon: 8
 seed: 2011
 elapsed_min: 1.5
-finished: 16-Dec-2026 19:01:59
-toolbox_commit: v2.2.0
+finished: 23-Dec-2026 17:56:08
+toolbox_commit: v2.3.1
 matlab: 26.2.0.3386108 (R2026b)

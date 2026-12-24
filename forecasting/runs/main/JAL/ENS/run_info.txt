@@ -1,3 +1,3 @@
 Equal-weight linear pool of GLM, GRM, RICH
-finished: 16-Dec-2026 19:36:43
-toolbox_commit: v2.2.0
+finished: 23-Dec-2026 18:29:22
+toolbox_commit: v2.3.1
